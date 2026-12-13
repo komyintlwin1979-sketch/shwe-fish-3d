@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ရွှေငါး 3D" />
+
+  <!-- Viber & Social Link Preview Meta Tags -->
+  <meta property="og:title" content="ရွှေငါး ၃ လုံးထီ (000 - 999) • 100=75000" />
+  <meta property="og:description" content="ယုံကြည်စိတ်ချရွှေငါးနဲ့အောင်မြင် • KPay / Wave ဖြင့် အလွယ်တကူ ငွေသွင်းကံစမ်းနိုင်ပါပြီ။" />
+  <meta property="og:type" content="website" />
+
+  <title>ရွှေငါး ၃ လုံးထီ ကံစမ်းဆော့ဝဲ (000 - 999)</title>
+
+  <!-- Tailwind CSS & Burmese/Inter Typography -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Myanmar"', 'Inter', 'sans-serif'],
+            mono: ['Inter', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    * { -webkit-tap-highlight-color: transparent; }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] { -moz-appearance: textfield; }
+
+    @keyframes spinRays {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes floatArowana {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.015); }
+    }
+    @keyframes shineSweep {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes pulseSparkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .sunburst-rays {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(163, 230, 53, 0.16) 0deg 8deg,
+        transparent 8deg 20deg
+      );
+      animation: spinRays 38s linear infinite;
+    }
+    .arowana-float { animation: floatArowana 4s ease-in-out infinite; }
+    .gold-3d-title {
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 30%, #f59e0b 68%, #fef08a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 0 #5c1308) drop-shadow(0 0 18px rgba(250, 204, 21, 0.65));
+    }
+    .gold-shimmer-text {
+      background: linear-gradient(90deg, #fde047, #ffffff, #facc15, #fef08a, #fde047);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineSweep 4.2s linear infinite;
+      filter: drop-shadow(0 2px 0 #450a0a) drop-shadow(0 0 10px rgba(253, 224, 71, 0.55));
+    }
+    .sparkle-dot { animation: pulseSparkle 2.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-emerald-950 text-slate-800 antialiased selection:bg-amber-300 selection:text-emerald-950">
+
+  <!-- 1. IMMEDIATE WELCOME / SPLASH LANDING PAGE -->
+  <section id="welcomeScreen" class="min-h-screen relative overflow-hidden flex flex-col items-center justify-between p-5 bg-[radial-gradient(circle_at_50%_38%,#4ade80_0%,#15803d_38%,#064e3b_75%,#022c22_100%)] text-white select-none">
+    <div class="sunburst-rays pointer-events-none absolute top-[38%] left-1/2 w-[185vmax] h-[185vmax] rounded-full opacity-80"></div>
+
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="sparkle-dot absolute top-14 left-7 w-3 h-3 rounded-full bg-yellow-200 shadow-[0_0_16px_6px_rgba(254,240,138,0.85)]"></div>
+      <div class="sparkle-dot absolute top-24 right-8 w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_14px_5px_rgba(252,211,77,0.8)]" style="animation-delay:0.8s;"></div>
+      <div class="sparkle-dot absolute bottom-40 left-9 w-2.5 h-2.5 rounded-full bg-yellow-100 shadow-[0_0_14px_5px_rgba(254,249,195,0.8)]" style="animation-delay:1.4s;"></div>
+      <div class="sparkle-dot absolute bottom-28 right-7 w-3.5 h-3.5 rounded-full bg-amber-200 shadow-[0_0_18px_6px_rgba(253,224,71,0.9)]" style="animation-delay:0.4s;"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-md flex items-center justify-between pt-1">
+      <div class="px-3.5 py-1.5 rounded-full bg-emerald-950/70 border border-amber-400/45 backdrop-blur-md flex items-center gap-2 shadow-lg">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+        <span class="text-[11px] font-bold text-amber-200">၃ လုံးထီ • 000 - 999</span>
+      </div>
+      <button type="button" onclick="openInstallGuideModal()" class="px-3 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/50 text-[11px] font-bold text-amber-200 transition active:scale-95">
+        + App ထည့်ရန်
+      </button>
+    </div>
+
+    <div class="relative z-10 w-full max-w-md flex flex-col items-center text-center my-auto py-3">
+      <div class="relative w-full max-w-[360px] flex items-center justify-center">
+        <div class="absolute inset-5 rounded-full bg-amber-300/35 blur-2xl"></div>
+        <div class="relative w-full arowana-float">
+          <svg viewBox="0 0 640 330" class="w-full h-auto drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="arowanaGoldBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFBEB"/>
+                <stop offset="22%" stop-color="#FDE047"/>
+                <stop offset="52%" stop-color="#F59E0B"/>
+                <stop offset="80%" stop-color="#D97706"/>
+                <stop offset="100%" stop-color="#FEF08A"/>
+              </linearGradient>
+              <linearGradient id="arowanaGoldFin" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FDE047"/>
+                <stop offset="55%" stop-color="#F97316"/>
+                <stop offset="100%" stop-color="#FEF08A"/>
+              </linearGradient>
+              <linearGradient id="arowanaWaveGlow" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#FACC15" stop-opacity="0"/>
+                <stop offset="30%" stop-color="#FEF08A" stop-opacity="0.9"/>
+                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+                <stop offset="70%" stop-color="#FACC15" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M18,268 Q185,325 340,275 T622,252" fill="none" stroke="url(#arowanaWaveGlow)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M35,286 Q210,250 385,292 T610,272" fill="none" stroke="url(#arowanaWaveGlow)" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+            <path d="M365,86 C410,42 475,38 518,74 C505,92 485,104 452,110 Z" fill="url(#arowanaGoldFin)" stroke="#FFFBEB" stroke-width="1.5"/>
+            <g stroke="#92400E" stroke-width="1.4" opacity="0.65">
+              <line x1="388" y1="88" x2="414" y2="55"/><line x1="408" y1="90" x2="436" y2="50"/>
+              <line x1="428" y1="94" x2="458" y2="50"/><line x1="448" y1="98" x2="480" y2="55"/>
+              <line x1="468" y1="102" x2="500" y2="64"/>
+            </g>
+            <path d="M510,126 C552,86 602,88 616,136 C624,166 608,204 568,214 C542,218 522,196 508,176 Z" fill="url(#arowanaGoldFin)" stroke="#FEF9C3" stroke-width="1.8"/>
+            <g stroke="#92400E" stroke-width="1.5" opacity="0.6">
+              <line x1="516" y1="138" x2="594" y2="108"/><line x1="518" y1="146" x2="608" y2="128"/>
+              <line x1="518" y1="154" x2="612" y2="152"/><line x1="516" y1="162" x2="604" y2="176"/>
+              <line x1="514" y1="170" x2="585" y2="198"/>
+            </g>
+            <path d="M352,208 C398,236 468,238 506,196 C485,184 445,182 395,190 Z" fill="url(#arowanaGoldFin)" stroke="#FEF08A" stroke-width="1.5"/>
+            <path d="M275,212 L318,246 L332,214 Z" fill="url(#arowanaGoldFin)" stroke="#FEF08A" stroke-width="1.2"/>
+            <path d="M62,134 C96,96 178,74 285,78 C382,82 465,104 518,132 L514,174 C455,204 365,222 268,218 C172,214 102,190 66,154 Z"
+                  fill="url(#arowanaGoldBody)" stroke="#FFFBEB" stroke-width="2.2"/>
+            <g fill="none" stroke="#B45309" stroke-width="2" opacity="0.72">
+              <path d="M195,94 A16,16 0 0,1 195,120"/><path d="M222,92 A16,16 0 0,1 222,118"/>
+              <path d="M249,91 A16,16 0 0,1 249,117"/><path d="M276,92 A16,16 0 0,1 276,118"/>
+              <path d="M303,94 A16,16 0 0,1 303,120"/><path d="M330,97 A16,16 0 0,1 330,123"/>
+              <path d="M357,101 A16,16 0 0,1 357,127"/><path d="M384,106 A15,15 0 0,1 384,130"/>
+              <path d="M182,114 A17,17 0 0,1 182,142"/><path d="M210,113 A17,17 0 0,1 210,141"/>
+              <path d="M238,112 A17,17 0 0,1 238,140"/><path d="M266,112 A17,17 0 0,1 266,140"/>
+              <path d="M294,114 A17,17 0 0,1 294,142"/><path d="M322,116 A17,17 0 0,1 322,144"/>
+              <path d="M350,120 A16,16 0 0,1 350,146"/><path d="M378,124 A15,15 0 0,1 378,148"/>
+              <path d="M192,138 A17,17 0 0,1 192,166"/><path d="M220,138 A17,17 0 0,1 220,166"/>
+              <path d="M248,138 A17,17 0 0,1 248,166"/><path d="M276,139 A17,17 0 0,1 276,167"/>
+              <path d="M304,141 A16,16 0 0,1 304,167"/><path d="M332,143 A16,16 0 0,1 332,169"/>
+            </g>
+            <path d="M148,96 C174,122 174,166 146,192 C124,184 114,158 118,128 C122,110 134,100 148,96 Z"
+                  fill="url(#arowanaGoldBody)" stroke="#92400E" stroke-width="2"/>
+            <path d="M64,136 C42,130 26,118 16,108" fill="none" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+            <path d="M66,144 C42,142 25,136 14,128" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M62,136 L98,154" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="104" cy="122" r="14" fill="#FDE047" stroke="#92400E" stroke-width="2"/>
+            <circle cx="104" cy="122" r="9.5" fill="#1C1917"/>
+            <circle cx="100" cy="118" r="3.2" fill="#FFFFFF"/>
+            <path d="M154,178 C184,218 232,248 274,244 C252,216 218,192 176,174 Z"
+                  fill="url(#arowanaGoldFin)" stroke="#FFFBEB" stroke-width="1.8"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="-mt-2 space-y-1.5 px-2">
+        <h1 class="text-5xl sm:text-6xl font-extrabold gold-3d-title leading-tight py-0.5">ရွှေငါး</h1>
+        <p class="text-base sm:text-lg font-extrabold gold-shimmer-text tracking-wide">
+          ယုံကြည်စိတ်ချရွှေငါးနဲ့အောင်မြင်
+        </p>
+        <div class="inline-block mt-1 px-4 py-1.5 rounded-2xl bg-emerald-950/75 border border-amber-300/60 shadow-lg">
+          <span class="text-sm sm:text-base font-extrabold font-mono text-amber-300 tracking-wider">100=75000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-md space-y-2 pb-2">
+      <button
+        type="button"
+        id="welcomeEnterBtn"
+        onclick="enterFromWelcome()"
+        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 hover:from-amber-200 hover:to-amber-400 active:scale-[0.98] transition text-emerald-950 font-extrabold text-base shadow-[0_10px_30px_rgba(250,204,21,0.5)] border-2 border-yellow-100 flex items-center justify-center gap-2"
+      >
+        <span id="welcomeEnterLabel">ကံစမ်းရန် ဝင်မည်</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+        </svg>
+      </button>
+      <p class="text-center text-[11px] text-emerald-100/80">
+        ယုံကြည်စိတ်ချရွှေငါးနဲ့အောင်မြင် • 100=75000
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. ACCOUNT REGISTRATION & RE
