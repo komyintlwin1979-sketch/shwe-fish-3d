@@ -9,14 +9,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ရွှေငါး 3D" />
 
-  <!-- Viber & Social Link Preview Meta Tags -->
+  <!-- Social Link Preview Meta Tags -->
   <meta property="og:title" content="ရွှေငါး ၃ လုံးထီ (000 - 999) • 100=75000" />
   <meta property="og:description" content="ယုံကြည်စိတ်ချရွှေငါးနဲ့အောင်မြင် • KPay / Wave ဖြင့် အလွယ်တကူ ငွေသွင်းကံစမ်းနိုင်ပါပြီ။" />
   <meta property="og:type" content="website" />
 
   <title>ရွှေငါး ၃ လုံးထီ ကံစမ်းဆော့ဝဲ (000 - 999)</title>
 
-  <!-- Tailwind CSS & Burmese/Inter Typography -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -92,7 +91,7 @@
 </head>
 <body class="bg-emerald-950 text-slate-800 antialiased selection:bg-amber-300 selection:text-emerald-950">
 
-  <!-- 1. IMMEDIATE WELCOME / SPLASH LANDING PAGE -->
+  <!-- 1. WELCOME SCREEN -->
   <section id="welcomeScreen" class="min-h-screen relative overflow-hidden flex flex-col items-center justify-between p-5 bg-[radial-gradient(circle_at_50%_38%,#4ade80_0%,#15803d_38%,#064e3b_75%,#022c22_100%)] text-white select-none">
     <div class="sunburst-rays pointer-events-none absolute top-[38%] left-1/2 w-[185vmax] h-[185vmax] rounded-full opacity-80"></div>
 
@@ -108,7 +107,7 @@
         <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
         <span class="text-[11px] font-bold text-amber-200">၃ လုံးထီ • 000 - 999</span>
       </div>
-      <button type="button" onclick="openInstallGuideModal()" class="px-3 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/50 text-[11px] font-bold text-amber-200 transition active:scale-95">
+      <button type="button" id="installGuideBtn" onclick="openInstallGuideModal()" class="px-3 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/50 text-[11px] font-bold text-amber-200 transition active:scale-95">
         + App ထည့်ရန်
       </button>
     </div>
@@ -213,4 +212,192 @@
     </div>
   </section>
 
-  <!-- 2. ACCOUNT REGISTRATION & RE
+  <!-- 2. MAIN APP SCREEN (OPENS WHEN "ကံစမ်းရန် ဝင်မည်" IS CLICKED) -->
+  <section id="mainAppScreen" class="hidden min-h-screen bg-emerald-950 text-white p-4 sm:p-6">
+    <div class="max-w-md mx-auto space-y-5">
+      <div class="flex items-center justify-between bg-emerald-900/80 border border-amber-400/30 rounded-2xl p-4">
+        <div>
+          <p class="text-xs text-amber-300 font-bold">ရွှေငါး ၃ လုံးထီ (000 - 999)</p>
+          <h2 class="text-lg font-extrabold text-white">ဂဏန်းရွေးချယ်ရန် စာမျက်နှာ</h2>
+        </div>
+        <button type="button" onclick="backToWelcome()" class="px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-xs font-bold text-amber-200 border border-amber-400/30">
+          ရှေ့စာမျက်နှာ
+        </button>
+      </div>
+
+      <div class="bg-emerald-900/60 border border-amber-400/25 rounded-2xl p-4 space-y-4">
+        <div>
+          <label for="threeDigitInput" class="block text-xs font-bold text-amber-200 mb-1.5">
+            ၃ လုံးဂဏန်း ရိုက်ထည့်ပါ (000 - 999)
+          </label>
+          <input
+            id="threeDigitInput"
+            type="number"
+            min="0"
+            max="999"
+            placeholder="ဥပမာ - 123"
+            class="w-full px-4 py-3 rounded-xl bg-emerald-950 border border-amber-400/40 text-amber-200 font-mono text-lg font-bold focus:outline-none focus:border-amber-300"
+          />
+        </div>
+
+        <div>
+          <label for="betAmountInput" class="block text-xs font-bold text-amber-200 mb-1.5">
+            ထိုးကြေးပမာဏ (ကျပ်)
+          </label>
+          <input
+            id="betAmountInput"
+            type="number"
+            min="100"
+            step="100"
+            placeholder="ဥပမာ - 100"
+            class="w-full px-4 py-3 rounded-xl bg-emerald-950 border border-amber-400/40 text-amber-200 font-mono text-lg font-bold focus:outline-none focus:border-amber-300"
+          />
+        </div>
+
+        <button
+          type="button"
+          onclick="addBetSlip()"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 text-emerald-950 font-extrabold text-sm shadow-lg active:scale-[0.99]"
+        >
+          စာရင်းထဲ ထည့်မည်
+        </button>
+      </div>
+
+      <div class="bg-emerald-900/60 border border-amber-400/25 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-amber-300">ရွေးချယ်ထားသော ဂဏန်းများ</h3>
+          <span id="slipCountBadge" class="text-xs font-mono bg-emerald-950 px-2.5 py-1 rounded-full text-amber-200 border border-amber-400/30">0 slips</span>
+        </div>
+        <div id="slipList" class="space-y-2 text-sm text-emerald-100">
+          <p class="text-xs text-emerald-300/70">ဂဏန်းထည့်ပြီး "စာရင်းထဲ ထည့်မည်" ကို နှိပ်ပါ။</p>
+        </div>
+        <div class="pt-2 border-t border-emerald-800 flex items-center justify-between text-sm font-bold">
+          <span class="text-emerald-200">စုစုပေါင်း ထိုးကြေး</span>
+          <span id="totalBetAmount" class="font-mono text-amber-300">0 ကျပ်</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INSTALL APP GUIDE MODAL (OPENS WHEN "+ App ထည့်ရန်" IS CLICKED) -->
+  <div id="installGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-emerald-900 border border-amber-400/40 p-5 text-white shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-amber-300">ဖုန်း Home Screen ပေါ် ထည့်သွင်းနည်း</h3>
+        <button type="button" onclick="closeInstallGuideModal()" class="text-emerald-200 hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <ul class="space-y-2 text-xs text-emerald-100 leading-relaxed list-disc pl-4">
+        <li><strong>Android (Chrome):</strong> ညာဘက်အပေါ်ထောင့်ရှိ <strong>⋮</strong> ခလုတ်ကို နှိပ်ပြီး <strong>Add to Home screen</strong> (သို့မဟုတ် Install app) ကို ရွေးပါ။</li>
+        <li><strong>iPhone (Safari):</strong> အောက်ခြေရှိ <strong>Share</strong> ခလုတ်ကို နှိပ်ပြီး <strong>Add to Home Screen</strong> ကို ရွေးပါ။</li>
+      </ul>
+      <button
+        type="button"
+        onclick="closeInstallGuideModal()"
+        class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm"
+      >
+        နားလည်ပါပြီ
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const slips = [];
+
+    function enterFromWelcome() {
+      const welcome = document.getElementById("welcomeScreen");
+      const mainApp = document.getElementById("mainAppScreen");
+      if (welcome) welcome.classList.add("hidden");
+      if (mainApp) mainApp.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToWelcome() {
+      const welcome = document.getElementById("welcomeScreen");
+      const mainApp = document.getElementById("mainAppScreen");
+      if (mainApp) mainApp.classList.add("hidden");
+      if (welcome) welcome.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openInstallGuideModal() {
+      const modal = document.getElementById("installGuideModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeInstallGuideModal() {
+      const modal = document.getElementById("installGuideModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function addBetSlip() {
+      const numInput = document.getElementById("threeDigitInput");
+      const amtInput = document.getElementById("betAmountInput");
+      if (!numInput || !amtInput) return;
+
+      const rawNum = numInput.value.trim();
+      const amount = Number(amtInput.value);
+
+      if (rawNum === "" || Number.isNaN(Number(rawNum)) || Number(rawNum) < 0 || Number(rawNum) > 999) {
+        alert("000 မှ 999 အတွင်း ဂဏန်း မှန်ကန်စွာ ထည့်ပါ။");
+        return;
+      }
+      if (!amount || amount <= 0) {
+        alert("ထိုးကြေးပမာဏ မှန်ကန်စွာ ထည့်ပါ။");
+        return;
+      }
+
+      const formattedNum = String(Number(rawNum)).padStart(3, "0");
+      slips.push({ number: formattedNum, amount });
+
+      numInput.value = "";
+      amtInput.value = "";
+      renderSlips();
+    }
+
+    function renderSlips() {
+      const listEl = document.getElementById("slipList");
+      const countEl = document.getElementById("slipCountBadge");
+      const totalEl = document.getElementById("totalBetAmount");
+      if (!listEl || !countEl || !totalEl) return;
+
+      countEl.textContent = `${slips.length} slips`;
+
+      if (slips.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-emerald-300/70">ဂဏန်းထည့်ပြီး "စာရင်းထဲ ထည့်မည်" ကို နှိပ်ပါ။</p>`;
+        totalEl.textContent = "0 ကျပ်";
+        return;
+      }
+
+      let total = 0;
+      listEl.innerHTML = slips
+        .map((item, idx) => {
+          total += item.amount;
+          return `
+            <div class="flex items-center justify-between bg-emerald-950/80 border border-emerald-700/60 rounded-xl px-3 py-2">
+              <span class="font-mono font-extrabold text-amber-300 text-base">${item.number}</span>
+              <span class="font-mono text-sm text-white">${item.amount.toLocaleString()} ကျပ်</span>
+              <button type="button" onclick="removeSlip(${idx})" class="text-xs text-rose-300 hover:text-rose-200 font-bold">ဖျက်</button>
+            </div>
+          `;
+        })
+        .join("");
+
+      totalEl.textContent = `${total.toLocaleString()} ကျပ်`;
+    }
+
+    function removeSlip(index) {
+      slips.splice(index, 1);
+      renderSlips();
+    }
+  </script>
+</body>
+</html>
+
+
+
+      
+
